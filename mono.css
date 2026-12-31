@@ -1,0 +1,533 @@
+/* MONO — Soft Touch | Beon.fun. Подключать вместо прежней темы. */
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&display=swap');
+:root {
+ --mono-bg:#e1e1e1;
+ --mono-ink:#37383a;
+ --mono-sub:#56575a;
+ --mono-menu:390px;
+ --mono-post:1142px;
+ --mono-avatar:100px;
+ --mono-gap:clamp(24px,3.1vw,48px);
+ --mono-photo-shadow:-1px -1px 3px #ffffffdb,2px 3px 7px #191b232b;
+ --mono-ui:'Comfortaa','Trebuchet MS',sans-serif;
+ --mono-text:'Nunito','Segoe UI',Arial,sans-serif;
+ --mono-lift:-8px -8px 17px #ffffffed,9px 10px 19px #00000022,1px 2px 4px #0000000e;
+ --mono-key:-4px -4px 9px #ffffffeb,4px 5px 9px #00000025,inset 1px 1px 1px #ffffffb0;
+ --mono-well:inset 3px 4px 7px #00000021,inset -3px -3px 6px #ffffffdf;
+ --mono-bead:radial-gradient(circle at 29% 18%,#fff 0,#f4f4f4 21%,#dedede 50%,#bdbdbd 82%,#d9d9d9 99%);
+}
+html,body.bodybg,body.bodybg #app {background:var(--mono-bg) !important;color:var(--mono-ink) !important;font: 400 1rem/1.65 var(--mono-text)}
+body.bodybg #app {padding:clamp(22px,3.2vw,50px) 0 32px !important;min-height:100vh}
+#app *, #app *::before,#app *::after {box-sizing:border-box}
+#app :is(a,button,input,textarea,select,h1,h2,h3,h4,.datebg,.post-title,.post-title-date,.comment-title-date,.crumb-item) {font-family:var(--mono-ui) !important}
+#app :is(.post-text,.comment-text,.post-text p,.comment-text p,.post-text a,.comment-text a,textarea) {font-family:var(--mono-text) !important}
+#app :is(.post-text,.comment-text,.left-menu-text,.post-header,.comment-header,.post-opt,.comment-opt,.bottombg,.crumbs,.sign,.readertime,.m7,.post-title-date,.comment-title-date) {color:var(--mono-sub) !important}
+#app :is(.post-text,.comment-text) {font-size:1.07rem;line-height:1.7;color:var(--mono-ink) !important;overflow-wrap:anywhere}
+#app :is(.post-text,.comment-text) p {margin:0 0 1em}
+#app :is(.post-text,.comment-text) p:last-child {margin-bottom:0}
+#app :is(a,.user,.liked,.bookmarked,.reposted,.liked .fas,.bookmarked .fas,.reposted .fas) {color:#424346 !important;text-decoration:none}
+#app a:hover {color:#111 !important;text-decoration:underline;text-underline-offset:4px}
+#app :is(.post-text,.comment-text) a {text-decoration:underline;text-underline-offset:3px}
+#app :is(a,button,input,textarea,select,[tabindex]):focus-visible {outline:2px solid #595959 !important;outline-offset:4px}
+#app ::selection {background:#484848;color:#fff}
+#app > :is(.crumbs,main.py-4,.bottombg) {max-width:calc(var(--mono-menu) + var(--mono-post) + var(--mono-gap));width:var(--mono-width,92%) !important;margin:0 auto !important;padding:0 !important;background:transparent !important;border:0 !important}
+#app .blog_total_counter {display:none !important}
+#app > .crumbs {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:0 8px !important;font-size:.9rem;line-height:1.5;font-weight:600}
+#app > .crumbs:first-of-type {margin-bottom:10px !important}
+#app > .crumbs:empty {display:none}
+#app > .crumbs .crumb-item {font-weight:700;color:var(--mono-ink)}
+#app > .crumbs .pagination {margin:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#app > .bottombg {padding:30px 0 0 !important;font-size:.85rem}
+#app > main.py-4 {display:grid !important;gap:var(--mono-gap);grid-template-columns:min(30%,var(--mono-menu)) minmax(0,1fr);align-items:start}
+#app main.py-4 > :is(.content,.left-menu) {width:100% !important;max-width:100% !important;min-width:0 !important;margin:0 !important;overflow-wrap:anywhere}
+#app main.py-4 > .content {background:none !important}
+#app .content:only-child {grid-column:1/-1}
+#app :is(.left-menu,.post-content,.comment-content) {background:var(--mono-bg) !important;box-shadow:var(--mono-lift);border:none !important;border-radius:32px}
+#app main.py-4 > .left-menu {position:sticky;top:24px;max-height:calc(100dvh - 48px);padding:clamp(18px,2vw,30px) !important;overflow:auto;scrollbar-width:thin;scrollbar-color:#b8b8b8 transparent;font-size:.94rem}
+#app .left-menu .left-menu-text {background:transparent !important;padding:0;line-height:1.65}
+#app .left-menu > div > h3.left-menu-text {display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--mono-ink) !important;font-size:1rem;font-weight:700;line-height:1.4;margin:0 0 15px;padding:0}
+#app .left-menu .blog__about > h3 {justify-content:center}
+#app .left-menu .blog__about .text-center > img {display:block;width:clamp(100px,10vw,146px);aspect-ratio:1;object-fit:cover;border-radius:50%;margin:10px auto 20px;box-shadow:var(--mono-key);border:6px solid var(--mono-bg)}
+#app .left-menu .blog__about .text-center + div {text-align:center;font:700 1.1rem/1.5 var(--mono-ui);color:var(--mono-ink)}
+#app .left-menu .blog__about .left-menu-text + .left-menu-text {margin-top:8px}
+#app .left-menu :is(.blog__gifts,.blog__about) {margin-bottom:22px}
+#app .left-menu .blog__gifts img {max-width:100%;border-radius:10px}
+#app .left-menu form[action="/search"] {display:flex;gap:10px;align-items:center;margin:19px 0 13px}
+#app .left-menu input[name="q"] {flex:1 1 0;min-width:0;width:100%;padding-inline:13px !important}
+#app .left-menu select {width:100%;max-width:100%}
+#app :is(input:not([type]),input[type=text],input[type=search],input[type=password],input[type=email],textarea,select,.form-control) {color:var(--mono-ink) !important;background:var(--mono-bg) !important;border:0 !important;box-shadow:var(--mono-well) !important;min-height:42px;padding:9px 16px !important;font-size:.88rem;border-radius:22px;max-width:100%}
+#app textarea {border-radius:18px;line-height:1.55}
+#app input::placeholder,#app textarea::placeholder {color:#626367;opacity:1}
+#app :is(button:not(.close),.btn,input[type=button],input[type=submit],.pagination a,.post-opt .comments_count a,.post-opt .likebutton,.post-opt .bookmarkbutton,.post-opt .repostbutton,.left-menu .mobile_open_menu h3,.left-menu > div:not(.blog__about,.blog__gifts,.mobile_open_menu):has(> :is(h3,h4)) > :is(h3,h4)) {
+ color:var(--mono-sub) !important;background:linear-gradient(145deg,#ededed,#dadada) !important;border:0 !important;box-shadow:var(--mono-key);border-radius:24px;min-height:40px;padding:9px 16px;font-size:.88rem;line-height:1.4;font-weight:700;cursor:pointer;transition:box-shadow .2s ease,background .2s ease,color .2s ease,transform .18s ease;
+}
+#app :is(button,.btn,input[type=button],input[type=submit],.pagination a,.post-opt .comments_count a,.post-opt .likebutton,.post-opt .bookmarkbutton,.post-opt .repostbutton):hover {text-decoration:none;color:#232323 !important;box-shadow:var(--mono-key),0 0 0 1px #fff,0 0 11px #fff}
+#app :is(button,.btn,input[type=button],input[type=submit],.pagination a,.post-opt .comments_count a,.post-opt .likebutton,.post-opt .bookmarkbutton,.post-opt .repostbutton):active,#app :is(.liked,.bookmarked,.reposted) {background:var(--mono-bg) !important;box-shadow:var(--mono-well),0 0 0 1px #fff,0 0 10px #ffffffd9;color:#252525 !important}
+/* Разделы бокового меню, включая новые комментарии и уведомления. */
+#app .left-menu > :is(.left-menu__user-notification,.blog__last-comments,.blog__new-comments) > :is(h3,h4) {
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
+ color:var(--mono-ink) !important;line-height:1.4;
+}
+#app .left-menu > :is(.left-menu__user-notification,.blog__last-comments,.blog__new-comments) > :is(h3,h4) ~ :is(h3,h4) {margin-top:14px !important}
+
+#app .left-menu > div:not(.blog__about,.blog__gifts,.mobile_open_menu):has(> :is(h3,h4)) > :is(h3,h4) {margin:0 0 14px;font-size:.91rem;font-weight:600;min-height:44px;padding:10px 18px}
+#app .left-menu > div:not(.blog__about,.blog__gifts,.mobile_open_menu):has(> :is(h3,h4)) > :is(h3,h4)::after {content:'';width:8px;height:8px;flex:none;border:solid #777;border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:3px}
+#app .left-menu > div:not(.blog__about,.blog__gifts,.mobile_open_menu):has(> :is(h3,h4)):is(:hover,:focus-within) > :is(h3,h4) {box-shadow:var(--mono-well),0 0 0 1px #fff,0 0 9px #fff;background:var(--mono-bg) !important}
+#app .left-menu > div:not(.blog__about,.blog__gifts,.mobile_open_menu):has(> :is(h3,h4)) > .left-menu-text:not(h3,h4) {padding:4px 12px;font-size:.93rem}
+/* Вариант без h3: заголовок одной строкой перед списком. */
+#app .left-menu > :is(.left-menu__user-notification,.blog__last-comments,.blog__new-comments):not(:has(> :is(h3,h4))) > :is(b,strong,.left-menu-text):first-child:not(:has(a,br,img)):has(+ *) {
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
+ min-height:44px;padding:10px 18px;margin:0 0 14px;
+ border-radius:24px;box-shadow:var(--mono-key);
+ font:600 .91rem/1.4 var(--mono-ui);color:var(--mono-sub) !important;
+ background:linear-gradient(145deg,#ededed,#dadada) !important;cursor:pointer;
+}
+@media (hover:hover) and (min-width:1024px) {
+ #app .left-menu > :is(.left-menu__user-notification,.blog__last-comments,.blog__new-comments):not(:has(> :is(h3,h4))) > :is(b,strong,.left-menu-text):first-child:not(:has(a,br,img)):has(+ *)::after {
+  content:'';width:8px;height:8px;flex:none;border:solid currentColor;
+  border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:3px;opacity:.72;
+ }
+ #app .left-menu > :is(.left-menu__user-notification,.blog__last-comments,.blog__new-comments):not(:has(> :is(h3,h4))):not(:hover,:focus-within) > :is(b,strong,.left-menu-text):first-child:not(:has(a,br,img)) ~ * {display:none !important}
+ #app .left-menu > :is(.left-menu__user-notification,.blog__last-comments,.blog__new-comments):not(:has(> :is(h3,h4))):is(:hover,:focus-within) > :is(b,strong,.left-menu-text):first-child:not(:has(a,br,img)):has(+ *) {
+  box-shadow:var(--mono-well);background:var(--mono-bg) !important;
+ }
+}
+/* Ники в меню: без переносов, без обрезания и без уменьшения шрифта. */
+#app .left-menu :is(a.user,span.user,.user > a) {
+ display:inline-block;max-width:100%;vertical-align:middle;
+ white-space:nowrap !important;word-break:normal !important;overflow-wrap:normal !important;
+ overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;
+}
+/* Друзья: ник и статус рядом, без растягивания до правого края. */
+#app .left-menu > div[class*="friend" i] :is(.left-menu-text,li,div):has(> a.user,> span.user,> :is(div,span,p) > a.user):not(:has(.user ~ .user)):not(:has(> :is(div,span,p):has(.user) ~ :is(div,span,p):has(.user))) {
+ display:flex !important;
+ align-items:baseline !important;
+ justify-content:flex-start !important;
+ flex-wrap:wrap !important;
+ column-gap:8px !important;
+ row-gap:2px !important;
+ padding:5px 6px !important;
+ margin:0 !important;
+ min-height:0 !important;
+ height:auto !important;
+ line-height:1.35 !important;
+ text-align:left !important;
+}
+#app .left-menu > div[class*="friend" i] :is(.left-menu-text,li,div):has(> a.user,> span.user,> :is(div,span,p) > a.user) > :is(div,p,span):not(.user) {
+ flex:0 1 auto !important;
+ max-width:100% !important;
+ width:auto !important;
+ min-width:0 !important;
+ height:auto !important;
+ min-height:0 !important;
+ margin:0 !important;
+ padding:0 !important;
+ float:none !important;
+ text-align:left !important;
+ line-height:1.35 !important;
+ justify-content:flex-start !important;
+ gap:4px !important;
+}
+#app .left-menu > div[class*="friend" i] :is(.m7,.right-menu-text,.text-right,[class*="status" i],.d-flex,.justify-content-between):not(:has(.user)):not(:has(a:not(.user))) {
+ display:inline-flex !important;
+ flex:0 0 auto !important;
+ align-items:center !important;
+ justify-content:flex-start !important;
+ column-gap:4px !important;
+ margin:0 !important;
+ padding:0 !important;
+ width:auto !important;
+ min-height:0 !important;
+ height:auto !important;
+ line-height:1.35 !important;
+ text-align:left !important;
+ float:none !important;
+ font-size:.8rem !important;
+}
+#app .left-menu > div[class*="friend" i] :is(.m7,.right-menu-text,.text-right,[class*="status" i],.d-flex) :is(span,div,img) {
+ margin:0 !important;
+ padding:0 !important;
+ float:none !important;
+ line-height:1.35 !important;
+}
+#app .left-menu > div[class*="friend" i] :is(.user,.m7,.right-menu-text) {vertical-align:middle}
+#app .left-menu > div[class*="friend" i] .user {line-height:1.35 !important; margin:0 !important}
+#app .left-menu > div[class*="friend" i] :is(.left-menu-text,li,div):has(.user) > :is(br,hr) {display:none !important}
+#app .left-menu > div[class*="friend" i] :is(.left-menu-text,li,div):has(.user) :is(.row,.col,.col-12,.w-100) {
+ width:auto !important;flex:0 1 auto !important;max-width:100% !important;
+ padding:0 !important;margin:0 !important;min-height:0 !important;
+}
+#app .left-menu > div[class*="friend" i] :is(.left-menu-text,li,div):has(.user) :is(.ml-auto,.mr-auto,.ms-auto,.me-auto) {margin:0 !important}
+#app .left-menu > div[class*="friend" i] :is(.left-menu-text,li,div):has(.user) :is(.mt-1,.mt-2,.mt-3,.mb-1,.mb-2,.mb-3) {margin-block:0 !important}
+#app .left-menu .readertime {font-size:.82rem;margin-right:5px}
+@media (hover:hover) and (min-width:1024px) {
+ #app .left-menu > div:not(.blog__about,.blog__gifts,.mobile_open_menu):has(> :is(h3,h4)):not(:hover,:focus-within) > :not(h3,h4) {display:none !important}
+}
+@media (min-width:1024px) {
+ #app main.py-4 > .left-menu {display:block !important}
+ #app .left-menu > .mobile_open_menu {display:none !important}
+}
+/* Отступ принадлежит разделу, а не скрываемому списку.
+   Одинаковый просвет между кнопками и перед блоком «О сообществе». */
+@media (hover:hover) and (min-width:1024px) {
+ #app .left-menu {
+  --mono-section-gap:14px;
+ }
+ #app .left-menu > div:not(.blog__about,.blog__gifts,.mobile_open_menu):has(> :is(h3,h4)),
+ #app .left-menu > :is(.left-menu__user-notification,.blog__last-comments,.blog__new-comments):not(:has(> :is(h3,h4))):has(> :is(b,strong,.left-menu-text):first-child + *):not(:has(> :first-child :is(a,br,img))) {
+  margin-block-end:0 !important;
+  padding-block-end:var(--mono-section-gap) !important;
+ }
+ #app .left-menu > div:not(.blog__about,.blog__gifts,.mobile_open_menu):has(> :is(h3,h4)) > :is(h3,h4),
+ #app .left-menu > :is(.left-menu__user-notification,.blog__last-comments,.blog__new-comments):not(:has(> :is(h3,h4))) > :is(b,strong,.left-menu-text):first-child:not(:has(a,br,img)):has(+ *) {
+  margin-block-end:0 !important;
+ }
+ #app .left-menu > div:not(.blog__about,.blog__gifts,.mobile_open_menu):is(:hover,:focus-within) > :is(h3,h4):has(+ :not(h3,h4)),
+ #app .left-menu > :is(.left-menu__user-notification,.blog__last-comments,.blog__new-comments):not(:has(> :is(h3,h4))):is(:hover,:focus-within) > :is(b,strong,.left-menu-text):first-child:not(:has(a,br,img)):has(+ *) {
+  margin-block-end:10px !important;
+ }
+}
+/* Плеер: штатные кнопки и обработчики Beon */
+#app #beon-fnplayer {display:grid !important;grid-template-columns:40px 30px minmax(0,1fr);gap:9px 12px;align-items:center;width:100%;height:auto;margin:12px 0 16px;padding:7px 7px 7px 4px;background:none !important}
+#app #beon-fnplayer audio,#app #fnplayer-slider > span,#app #fnplayer-volume-mask {display:none !important}
+#app #beon-fnplayer :is(#fnplayer-play,#fnplayer-stop) {display:grid;place-items:center;margin:0 !important;padding:0 !important;min-height:0;width:100%;height:auto;aspect-ratio:1;border-radius:50%;border:0 !important;background:var(--mono-bead) !important;box-shadow:var(--mono-key),inset 0 -2px 4px #00000018;position:relative}
+#app #beon-fnplayer :is(#fnplayer-play,#fnplayer-stop):hover {box-shadow:var(--mono-key),0 0 0 2px #fff,0 0 14px #fff}
+#app #beon-fnplayer :is(#fnplayer-play.paused,#fnplayer-play:active,#fnplayer-stop:active) {box-shadow:var(--mono-well),0 0 0 2px #fff,0 0 14px #fff;background:var(--mono-bg) !important}
+#app #fnplayer-play::before {content:'';border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent #58595b;margin-left:3px}
+#app #fnplayer-play.paused::before {border:solid #56575a;border-width:0 4px;height:14px;width:12px;margin:0}
+#app #fnplayer-stop::before {content:'';width:10px;height:10px;background:#626366;border-radius:2px}
+#app #beon-fnplayer :is(#fnplayer-slider,#fnplayer-volume) {display:block;margin:0 !important;position:relative;width:100%;height:8px;border:0;border-radius:40px;background:var(--mono-bg);box-shadow:var(--mono-well);cursor:pointer}
+#app #beon-fnplayer #fnplayer-volume {grid-column:1/-1;justify-self:end;width:calc(100% - 28px);height:9px;margin-top:3px !important}
+#app #fnplayer-volume::before {content:'';position:absolute;left:-26px;top:50%;transform:translateY(-50%);width:14px;height:12px;background:#616266;clip-path:polygon(0 31%,28% 31%,62% 0,62% 100%,28% 69%,0 69%)}
+#app #fnplayer-volume::after {content:'';position:absolute;left:-19px;top:50%;transform:translateY(-50%);width:8px;height:11px;border-right:2px solid #616266;border-radius:50%}
+#app #beon-fnplayer :is(#fnplayer-slider-inner,#fnplayer-volume-inner) {position:relative;pointer-events:none;height:100%;border:0;background:linear-gradient(#9b9b9b,#bdbdbd);border-radius:20px;max-width:100%}
+#app #beon-fnplayer #fnplayer-slider-inner {width:0}
+#app #beon-fnplayer :is(#fnplayer-slider-inner,#fnplayer-volume-inner)::after {content:'';position:absolute;right:0;top:50%;transform:translate(50%,-50%);width:13px;height:13px;border-radius:50%;background:var(--mono-bead);box-shadow:2px 3px 5px #0004,-1px -1px 2px #fffc}
+#app #beon-fnplayer #fnplayer-volume-inner::after {width:16px;height:16px}
+#app #beon-fnplayer :is(#fnplayer-slider,#fnplayer-volume):hover {box-shadow:var(--mono-well),0 0 0 1px #fff,0 0 9px #fff}
+/* На сенсорном экране сохраняем удобную область касания. */
+@media (pointer:coarse) {
+ #app #beon-fnplayer {grid-template-columns:44px 40px minmax(0,1fr);gap:10px 12px}
+ #app #beon-fnplayer :is(#fnplayer-slider,#fnplayer-volume),#app #beon-fnplayer #fnplayer-volume {height:12px}
+}
+/* Выравнивание по первой записи, а не по плашке даты. */
+@media (min-width:1024px) {
+ :root {
+  --mono-width:95%;
+  --mono-date-height:calc(1.276rem + 20px);
+  --mono-date-gap:16px;
+ }
+ #app > main.py-4:has(> .content > .datebg:first-child + .post-content,
+                      > .content > .blog_total_counter:first-child + .datebg + .post-content) > .left-menu {
+  margin-top:calc(var(--mono-date-height) + var(--mono-date-gap)) !important;
+ }
+ #app .content > .datebg {min-height:var(--mono-date-height)}
+}
+/* У короткой строки навигации и первой даты общий ряд.
+   Если есть пагинация, строка остаётся над датой. */
+@media (min-width:1024px) {
+ #app > .crumbs:has(+ main.py-4 > .content > .datebg:first-child + .post-content,
+                      + main.py-4 > .content > .blog_total_counter:first-child + .datebg + .post-content):not(:has(.pagination > *, .pagination-goto)):not(:empty) {
+  min-height:var(--mono-date-height);
+  margin-bottom:calc(-1 * var(--mono-date-height)) !important;
+  position:relative;
+  z-index:1;
+  pointer-events:none;
+  justify-content:flex-start;
+  padding-inline:8px 0 !important;
+ }
+ #app > .crumbs:has(+ main.py-4 > .content > .datebg):not(:has(.pagination > *, .pagination-goto)) > .crumb-item {
+  max-width:min(29%,var(--mono-menu));
+  overflow-wrap:anywhere;
+  pointer-events:auto;
+ }
+ #app > .crumbs:has(+ main.py-4 > .content > .datebg) a {pointer-events:auto}
+}
+/* Даты, записи и комментарии */
+#app .content .datebg {display:flex;align-items:center;justify-content:center;gap:11px;width:fit-content;max-width:100%;margin:0 auto var(--mono-date-gap,24px) !important;padding:10px 22px !important;color:var(--mono-sub) !important;background:var(--mono-bg) !important;box-shadow:var(--mono-well);border-radius:32px;border:0;font-size:.88rem;line-height:1.45;font-weight:600;text-align:center}
+#app .content .datebg::before {content:'';display:block;flex:none;width:15px;height:15px;border:1.6px solid #6b6b6b;border-radius:4px;background:linear-gradient(transparent 26%,#6b6b6b 26% 38%,transparent 38%);box-shadow:0 -3px 0 -2px #6b6b6b}
+#app .content :is(.post-content,.comment-content) {min-height:0;margin:0 0 36px !important;padding:clamp(22px,2.7vw,40px) !important;max-width:100%}
+#app :is(.post-header,.comment-header) {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 19px !important;line-height:1.5;font-size:.9rem}
+#app .post-header .post-title {display:block;width:100%;font-size:clamp(1.4rem,2vw,1.95rem);font-weight:700;line-height:1.35;color:var(--mono-ink) !important;margin:0 0 3px;letter-spacing:-.025em}
+#app :is(.post-title-date,.comment-title-date,.post-title-user,.comment-title-user) {font-size:.86rem;line-height:1.6}
+#app :is(.post-title-date,.comment-title-date) {margin-left:auto}
+#app :is(.post-row,.comment-row) {display:flex;align-items:flex-start;gap:clamp(16px,2vw,28px)}
+#app :is(.post-avatar,.comment-avatar) {width:var(--mono-avatar) !important;max-width:100%;margin:0 !important;float:none;display:block;text-align:center}
+#app :is(.post-avatar,.comment-avatar) img:not(.flag) {width:var(--mono-avatar) !important;height:var(--mono-avatar) !important;max-width:100%;object-fit:cover;border:4px solid var(--mono-bg);border-radius:50%;box-shadow:var(--mono-key)}
+#app .sign {font-size:.79rem;margin:10px 0 0;text-align:center}
+#app :is(.post-base,.comment-base,.post-text,.comment-text) {min-width:0;max-width:100%}
+#app :is(.post-text,.comment-text) :is(img,video,iframe,.imagewrapper) {max-width:100% !important}
+#app :is(.post-text,.comment-text) img:not(.flag,.smile,.smiley,.emoji,.emoticon,.gift,.icon) {border-radius:21px;vertical-align:middle;height:auto}
+#app :is(.post-text,.comment-text) :is(pre,code) {white-space:pre-wrap;overflow-wrap:anywhere}
+#app .quotation {border:0;background:var(--mono-bg);box-shadow:var(--mono-well);border-radius:18px;padding:15px 20px;margin:15px 0}
+#app :is(.post-opt,.comment-opt) {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:22px 0 0 !important;font-size:.87rem}
+#app :is(.post-opt,.comment-opt) > div {display:flex;align-items:center;gap:12px;flex-wrap:wrap;flex:1 1 auto;max-width:100%;width:auto;padding:0}
+#app :is(.post-opt,.comment-opt) > div.text-right {justify-content:flex-end}
+#app .post-opt :is(.comments_count a,.likebutton,.bookmarkbutton,.repostbutton),#app .pagination a {display:inline-flex;align-items:center;justify-content:center;gap:7px}
+#app .post-opt :is(.likebutton,.bookmarkbutton,.repostbutton) {min-width:40px;padding:9px 12px}
+#app :is(.modal-content,#usermenu,.dropdown-content,.menu__box) {background:var(--mono-bg) !important;color:var(--mono-ink) !important;border:0 !important;box-shadow:0 15px 45px #0003}
+#app .modal-content {border-radius:25px;padding:10px}
+#app :is(.modal-header,.modal-footer) {border:0}
+#app :is(.close,.imagefsmodal__close) {color:#444 !important;opacity:1}
+#app .imagefsmodal__close {background:#eee;border-radius:100%;padding:10px}
+#app .menu__box .menu__item:hover {background:#ccc !important}
+@media (max-width:1023px) {
+ #app > main.py-4 {grid-template-columns:minmax(0,1fr);gap:26px}
+ #app main.py-4 > .left-menu {position:static;max-height:none;overflow:visible;padding:17px 21px !important}
+ #app .left-menu > .mobile_open_menu > h3.left-menu-text {margin:0;justify-content:center;min-height:44px}
+ #app .left-menu .blog__about {padding-top:10px}
+ #app .left-menu > div:not(.blog__about,.blog__gifts,.mobile_open_menu):has(> :is(h3,h4)) > :is(h3,h4) {margin-top:18px}
+ #app .left-menu > div:not(.blog__about,.blog__gifts,.mobile_open_menu):has(> :is(h3,h4)) > :is(h3,h4)::after {display:none}
+ #app #beon-fnplayer {max-width:420px;margin-inline:auto}
+ #app .content :is(.post-content,.comment-content) {padding:24px !important}
+ #app :is(.left-menu,.post-content,.comment-content) {border-radius:26px}
+ #app .content .datebg {margin-bottom:20px !important}
+}
+@media (max-width:600px) {
+ :root {--mono-avatar:62px}
+ #app :is(.post-row,.comment-row) {display:block}
+ #app :is(.post-row,.comment-row) > div:has(> :is(.post-avatar,.comment-avatar)) {float:left;margin:0 14px 8px 0}
+ #app :is(.post-base,.comment-base) {display:block !important}
+ #app :is(.post-text,.comment-text) {font-size:1rem}
+ #app :is(.post-text,.comment-text) :is(.imagewrapper,img.imagefsme) {clear:both}
+ #app :is(.post-text,.comment-text) .imagewrapper {display:block !important;float:none !important;margin:0 auto 12px}
+ #app .content :is(.post-content,.comment-content) {padding:20px !important;margin-bottom:28px !important}
+ #app .post-header .post-title {font-size:1.38rem}
+ #app :is(.post-header,.comment-header) {margin-bottom:14px !important}
+ #app .sign {font-size:.75rem}
+ #app .content .datebg {padding:9px 16px !important;font-size:.85rem}
+ #app .post-opt {clear:both}
+ #app .post-opt :is(.comments_count a,.likebutton,.bookmarkbutton,.repostbutton) {padding:9px 12px;min-height:40px;font-size:.82rem}
+ #app .left-menu input[name=q] {font-size:1rem}
+ #app > .crumbs:first-of-type {margin-bottom:10px !important}
+}
+@media (prefers-reduced-motion:reduce) {
+ #app *,#app *::before,#app *::after {transition:none !important;animation:none !important}
+}
+/* Сетка для штатного аватара и заголовка на одной линии */
+@supports selector(:has(*)) {
+ #app .content .post-content:has(> .post-header + .post-row > div > .post-avatar) {display:grid;grid-template-columns:var(--mono-avatar) minmax(0,1fr);column-gap:clamp(16px,2vw,28px);align-items:start}
+ #app .post-content:has(> .post-header + .post-row > div > .post-avatar) > .post-header {grid-column:2;grid-row:1;align-self:center}
+ #app .post-content:has(> .post-header + .post-row > div > .post-avatar) > .post-row {display:contents}
+ #app .post-content:has(> .post-header + .post-row > div > .post-avatar) > .post-row > div:has(> .post-avatar) {grid-column:1;grid-row:1 / span 2}
+ #app .post-content:has(> .post-header + .post-row > div > .post-avatar) > .post-row > .post-base {grid-column:2;grid-row:2}
+ #app .post-content:has(> .post-header + .post-row > div > .post-avatar) > :not(.post-row,.post-header) {grid-column:1/-1}
+ @media (max-width:600px) {
+  #app .post-content:has(> .post-header + .post-row > div > .post-avatar) > .post-row > div:has(> .post-avatar) {grid-row:1;float:none;margin:0 0 14px}
+  #app .post-content:has(> .post-header + .post-row > div > .post-avatar) > .post-row > .post-base {grid-column:1/-1}
+ }
+}
+#app .post-text .imagewrapper img.imagefsme {width:auto;max-width:100% !important}
+#app .content .post-text :is(.imagewrapper,img.imagefsme) {max-width:100% !important}
+#app .left-menu .blog__about > .left-menu-text > .text-center + div {margin-bottom:10px}
+#app .left-menu .blog__about .left-menu-text .left-menu-text {margin-left:0;margin-right:0}
+
+/* Шапка: штатная навигация BeOn, без имени и без изображения логотипа */
+#app > nav.navbar {
+ display:flex !important;position:relative;z-index:50;overflow:visible !important;
+ width:var(--mono-width,92%) !important;max-width:calc(var(--mono-menu) + var(--mono-post) + var(--mono-gap));
+ margin:0 auto 12px !important;padding:16px clamp(18px,2.3vw,36px) !important;
+ border:none !important;border-radius:32px;background:var(--mono-bg) !important;
+ box-shadow:var(--mono-lift) !important;color:var(--mono-ink) !important;
+}
+#app > nav.navbar .container-fluid {display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 !important;flex-wrap:nowrap;min-width:0}
+#app > nav.navbar .navbar-brand {display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 !important;margin:0 !important;text-decoration:none}
+#app > nav.navbar .navbar-brand img,#app > nav.navbar .m2 {display:none !important}
+#app > nav.navbar .navbar-brand::before {content:'BeOn';font:700 1.45rem/1.4 var(--mono-ui);color:var(--mono-ink);letter-spacing:-.04em}
+#app > nav.navbar .navbar-collapse {flex:1;min-width:0;justify-content:flex-end}
+#app > nav.navbar .navbar-nav {display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:14px;margin:0 0 0 auto !important}
+#app > nav.navbar .navbar-nav:empty {display:none}
+#app > nav.navbar .pc-menu {position:relative;line-height:1.45;display:block;flex:none}
+#app > nav.navbar .pc-menu::before {content:'Меню';display:block;cursor:var(--mono-hand)}
+#app > nav.navbar .pc-menu::before,
+#app > nav.navbar :is(.for-mobile,.menu__btn,.nav-link),
+#app #usermenu > div > a,
+#app :is(.user-drop-menu,.comment-user-drop-menu) {
+ padding:11px 19px !important;min-height:42px;border:none !important;
+ background:linear-gradient(145deg,#ededed,#dadada) !important;
+ color:var(--mono-sub) !important;box-shadow:var(--mono-key);border-radius:30px;
+ font:700 .88rem/1.45 var(--mono-ui) !important;white-space:normal;
+ text-align:center;text-decoration:none !important;text-shadow:none !important;
+ transition:box-shadow .2s ease,color .2s ease,background .2s ease;
+}
+#app > nav.navbar .pc-menu:is(:hover,:focus-within)::before,
+#app > nav.navbar :is(.for-mobile,.menu__btn,.nav-link):is(:hover,:focus-visible),
+#app #usermenu > div > a:is(:hover,:focus-visible,:active),
+#app :is(.user-drop-menu,.comment-user-drop-menu):is(:hover,:active) {
+ background:var(--mono-bg) !important;color:var(--mono-ink) !important;
+ box-shadow:var(--mono-well),0 0 0 1px #fff,0 0 10px #fffc;
+}
+#app > nav.navbar .pc-menu > table {
+ display:block !important;position:absolute;right:0;top:100%;z-index:52;
+ width:min(300px,86vw);max-height:70vh;max-height:70dvh;overflow:auto;
+ padding:16px;visibility:hidden;opacity:0;pointer-events:none;
+ background:var(--mono-bg) !important;border:0;border-radius:22px;
+ box-shadow:0 12px 30px #0003,inset 1px 1px 2px #fff;
+ transition:opacity .16s ease;scrollbar-width:thin;
+}
+#app > nav.navbar .pc-menu:is(:hover,:focus-within) > table {visibility:visible;opacity:1;pointer-events:auto}
+#app > nav.navbar .pc-menu table :is(tbody,tr,td) {display:block;padding:0}
+#app > nav.navbar .pc-menu table ul {margin:0;padding:0;list-style:none}
+#app > nav.navbar .pc-menu table li {padding:0 !important;display:block;text-align:left}
+#app > nav.navbar .pc-menu table a {display:inline-block;padding:8px 12px !important;font:600 .9rem/1.4 var(--mono-ui) !important;border-radius:16px}
+#app > nav.navbar .pc-menu table a:hover {text-decoration:none;box-shadow:var(--mono-well)}
+#app > nav.navbar .pc-menu table span {color:inherit !important}
+#app > nav.navbar .hamburger-menu {display:none}
+#app > nav.navbar .menu__btn {display:flex;width:44px;height:44px;min-height:44px;align-items:center;justify-content:center;padding:0 !important;z-index:55}
+#app > nav.navbar .menu__btn > span {width:20px}
+#app > nav.navbar .menu__btn > span,#app > nav.navbar .menu__btn > span::before,#app > nav.navbar .menu__btn > span::after {background:#575757 !important}
+#app > nav.navbar .menu__box {width:min(310px,88vw);z-index:54;max-height:100dvh;padding:80px 16px 26px;border-radius:26px 0 0 26px}
+#app > nav.navbar .menu__box a {padding:10px 14px;line-height:1.5;text-align:left;border-radius:16px}
+#app > nav.navbar .menu__box a:hover {background:var(--mono-bg) !important;box-shadow:var(--mono-well);text-decoration:none}
+#app > nav.navbar .mobile-scroll-down {display:none !important}
+@media(max-width:800px){
+ #app > nav.navbar {padding:13px 18px !important;border-radius:25px;margin-bottom:12px !important}
+ #app > nav.navbar .hamburger-menu {display:block}
+ #app > nav.navbar :is(.pc-menu,.navbar-collapse) {display:none !important}
+ #app > nav.navbar .mobile-scroll-down {display:inline-flex !important;margin-left:auto;font-size:.8rem !important;padding:10px 14px !important;align-items:center}
+ #app > nav.navbar .navbar-brand::before {font-size:1.23rem}
+ #app > nav.navbar .container-fluid {gap:10px}
+}
+/* Нижняя строка и подвал — независимо от наличия пагинации */
+#app > main.py-4 ~ .crumbs {justify-content:center !important;flex-direction:column;align-items:center;text-align:center;margin:2px auto 0 !important}
+#app > main.py-4 ~ .crumbs :is(.crumb-item,.pagination,.pagination-goto) {float:none !important;text-align:center;justify-content:center;margin:0 auto !important}
+#app > main.py-4 ~ .crumbs .pagination:empty {display:none}
+#app > .bottombg {text-align:center !important;padding:18px 0 5px !important;line-height:1.65}
+#app > .bottombg > div:not(.modal),#app .footer__infolinks > div,#app :is(#footer,#page__admincontact,#page__rendertime) {
+ width:100%;text-align:center !important;float:none !important;clear:both;margin:0 auto !important;
+ overflow-wrap:anywhere;color:var(--mono-sub) !important;
+}
+#app .footer__infolinks {display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;padding:0 0 10px !important}
+#app .bottombg > div > span[onclick] {float:none !important;display:inline-flex;align-items:center;justify-content:center;min-height:38px;margin:12px auto !important;padding:7px 20px;border-radius:28px;text-shadow:none !important;box-shadow:var(--mono-key);font:600 .86rem/1.45 var(--mono-ui)}
+#app .bottombg > div > span[onclick]:hover {box-shadow:var(--mono-well)}
+/* Пункты меню пользователя. Позиция и открытие остаются за Beon. */
+#app :is(.user-drop-menu,.comment-user-drop-menu) {width:34px;height:34px;min-height:34px;padding:0 !important;margin:0 4px;display:inline-flex;align-items:center;justify-content:center}
+#app .user-drop-menu i {font-size:.8rem;padding:0}
+#app #usermenu {
+ z-index:1055 !important;min-width:0;width:min(254px,calc(100vw - 24px));
+ max-width:calc(100vw - 24px);max-height:72vh;max-height:72dvh;overflow-y:auto;
+ padding:17px 16px !important;border-radius:27px !important;scrollbar-width:thin;
+ background:var(--mono-bg) !important;box-shadow:0 12px 30px #0003,inset 1px 1px 2px #fff !important;
+}
+#app #usermenu > div {padding:0;background:none !important;border:0 !important}
+#app #usermenu > div + div {margin-top:10px}
+#app #usermenu > div > a {display:block;width:100%;font-size:.86rem !important;padding:10px 12px !important;min-height:39px;overflow-wrap:anywhere}
+@media(max-width:650px){
+ #app #usermenu {left:50% !important;transform:translateX(-50%);width:min(275px,calc(100vw - 30px));max-height:62dvh}
+}
+/* Beon.fun — редактор записей и ответов.
+   Схема Prism Noir: прозрачная обёртка, одна панель на самой форме. */
+html body.bodybg #app .content > div:has(form textarea) {
+ background:transparent !important;
+ border-color:transparent !important;
+ box-shadow:none !important;
+}
+html body.bodybg #app .content form:has(textarea) {
+ background:#e5e5e5 !important;
+ color:var(--mono-ink) !important;
+ border:0 !important;
+ border-radius:38px !important;
+ padding:clamp(22px,3vw,42px) !important;
+ box-shadow:var(--mono-lift) !important;
+ max-width:100% !important;
+ min-width:0;
+ box-sizing:border-box;
+}
+html body.bodybg #app .content form:has(textarea) :is(.bg-white,.bg-light,.card,.card-body,.form-group) {
+ background:transparent !important;
+ border:0 !important;
+ box-shadow:none !important;
+}
+html body.bodybg #app .content form:has(textarea) :is(textarea,input[type=text],input:not([type]),input[type=url],select,.form-control) {
+ background:var(--mono-bg) !important;
+ box-shadow:var(--mono-well) !important;
+ border-radius:23px !important;
+ min-width:0;
+ max-width:100% !important;
+}
+#app .content .textarea-wrapper {min-width:0;max-width:100%;gap:12px}
+html body.bodybg #app .content .textarea-wrapper > textarea {min-height:226px;min-width:0 !important;border-radius:26px !important;padding:18px !important;resize:vertical}
+#app .content .avatar-select-list {scrollbar-width:thin;max-width:100%}
+#app .content .avatar-select-label {border-color:transparent;border-radius:19px;overflow:hidden}
+#app .content .avatar-select-label-selected {border-color:#858585}
+#app .content .avatar-select-label img {border-radius:15px}
+#app .content .tag_bar {display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:12px 0}
+#app .content .tag_bar > span {padding:5px 8px;min-width:30px;text-align:center;margin:0;line-height:1.5;border-radius:14px;box-shadow:var(--mono-key)}
+#app .content .tag_bar > span:hover {box-shadow:var(--mono-well)}
+#app .content :is(form,.bg-light,.bg-white,.card):has(textarea) :is(input[type=submit],input[type=button],button:not(.close),.btn) {margin:6px 5px 6px 0;max-width:100%;white-space:normal}
+@media(max-width:600px){
+ html body.bodybg #app .content form:has(textarea) {padding:20px !important;border-radius:27px !important}
+ #app .content .textarea-wrapper > textarea {width:100% !important}
+ #app .content .textarea-wrapper .avatar-select-list {max-width:100%}
+}
+/* Серебристый курсор. Оба PNG встроены в файл. */
+:root {
+ --mono-arrow:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEOUlEQVR4nL1XT0jbZxh+Wv+1dV23dmuLbIfNrZQx2NaxP4cW6i6lm7IddnBamC66TRlCpDetO7lm7DAP4kUQQXCXXhQHXjwEHAYX0amLuESjLPGXiDH5xUTiQb71+fi+8FPSn7UzeeHjl2CS53mf533f7xUATiWTyRuGYXwA4AyAEgCnUaiIxWLvCxWbm5u/ALikiBSRXN4JhEKhOwR3uVxiZ2dHpNPpqdbW1msAygEU552E3+//lASqqqpEc3Oz8Pv9Yn9/33S73V8CuACgNK+WBAKBLIHq6mpRU1MjxsfHpSWhUOjXvFuyurp6l2BOp1P09/fLQzKFtOSClUA6nRYej0eqUShLnrcS2N3dFalUih0h2traCmLJeSsBgpumKRKJhLSgEJY8ZyVAkHg8Lra2tqQKJJJvS8pJoLOzU0qeTCYleDQaFYZhUHb5OhKJ5M2ScmY0ODgoASi/FXx9fV0Eg0H5pBr5sORcJpP5QxOgAofBA4GAWF5elofkTtqSs1YCVCAX+NLSklhcXBTz8/NiZWVFkjwpS0hg0krADnx2dlZ4vV75mrVyEpac2dvbkwQcDof0+ShwPhcWFqQStOz/WlJGApSRmbAF7cDD4bAkODExIbPv6emRypE8v2+1ZGBgoEZZUmanRFkqlfptbm5O/gAzsoL7fD751JkTnJ/j4ezgoXo8/A0eHU6n8wcAbwN4QdVEziiNxWI/awK8CzQ4e5+APMx8ZmYmS8AKZJpmbG1t7R+v1+sZGxv7va+vb6i+vv4nAN8AuAXgstq0cqpQur29fYAAs6YVo6Oj2WwJzM+QVHd3t8yc0d7ezsr/HsC3ABwAGh7f8vcA1AL4HMB7AC6qgsytQDwed1kJsBMIwvf0k2B8T/DDKoTD4b8B3AXwicr2IwVK6dkNV9hpdoVYkkgksgRY3bq/tcz6bwSenp4WGxsbB1To7e1tA/C6kvqS8vy8asUyBf7EIiwxTfMhe1hvRbqd6O3w8PAjfVkRlOBTU1MHVIhGo38BeAfAi8rrIgVqC6yjOBgM1uu1jEAkE4lE/q2srLz/eG9tMgxjwarC5OSknJY5VHhVTcFjjeJin89XrTdjBqsZQKsqqDtDQ0NNVhUI7na77VQ41qVU7PF4bumWouQKnJVcBeBNAK+YpvmnVQW2JbuElmkVOjo6HM+iAv266HK56hobGx+olmIL3QTwGlc2jtSRkZF7WoXa2trsBk3VWC+MlpaW+0oF28GTiwBB3gLwmerdD5k1tyUlJyu5QqvAImV7slYymcwuLaurq3uo5sCRg+dwnFIALwF4Q/XuVe4Jliu1yKoCg0XKiacK9TsAXwP44mkGT644rW6tc0/oXU2yoqurq7GhoeFHVSdNAL5Sg+hjANefZvDYKWHXu0XqetVWMdvbAN5VtfKysuzIwfOskcuqClVwZy3/1h8L+D8wyvpUuue1xgAAAABJRU5ErkJggg==") 2 2,auto;
+ --mono-hand:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEeUlEQVR4nL1Xa0gjVxg9o9v3c/vYlhYWim1ZSkvpbkv7o9uSbktpV1soLShukcXaVgqWUIgICv2hJe0PEdQYXyj+UFFBlBSDD6wajGjwTQhJMPmRxGocY3wEH+gt32UmTIyuk+j2wocaZ3LOPfd8Z74Bzl7C5ubm9VAo9Kkoip/5fL73ADwM4AEAKSruP9cStre3b7Fjy+Vy/QrgWQAP3W8SqYeHhyOzs7NMo9Hw0uv1nITNZisE8Pz9JCEEg8F3CUyr1bKioiLW2toaQ6K6uvobBQnhogmk+Hy+zwmIQCcmJtjW1laUBC29Xk8qvAngaVLrogmkulyuL5UEQqEQ/ykTKCws1AO4CeCKZMoLVSGOwPr6egwBnU73J4CPALzwvxAQRTGGQGdnZ1tJScldicCDkhkFRV0sgWAwGENAXru7uxa73Z7udrvfDwQCx3MiaSJxBFZXV6MEqDWpO6jod+Xa29vjhAA8eh4icQT8fj/zeDzRTCgrK+PteRohh8OhtVqtN5NNzjgCXq+Xq0AkqOhITiN03uQUTiKwtLTEFhcXWU9PD+vu7qY0jKpCpewSWZFEk5OAU8Lh8A0yk9PpvK0k4Ha72fz8PGtqamKNjY1scnKSWa1W1tHRwdrb29n4+HiMIrIaapNTiEQinxwdHf2jdLeSgNPpZDMzMxy8vr6eg1ssFmY0GpnBYGCDg4NRNajW1tZUJ6cgiuINukiWrri4mEevkoDD4eCyNzQ0sLq6Og4+OjrKampqaHesv7+f9fX1sZaWFtbc3MxGRkZUJ2dM7pN0ubm5LCMjg4PIBOx2O5eddl9bW8vBh4eHOXhlZSUHN5lMrKKigpWXl/P/qU3OOMPt7OxwIPk8SVKSX5ZdBifZ5Z0TeG9vLzdoV1cXGxoaSo4A3ejz+WJajv5OBJyMOTAwoJ7A1NTUh5JRWHp6Ogcnyefm5hLeOYG3tbUlRgDAZafTWU3Gy8vL4x7Y2NjgpksGnIquJTXVEngSwBt+v9+yvLzMDUhmWllZSQqcKhAIsIKCAt5VtHJycn4/jYAghcMVjUbzcSQS+Vd2PwG4XK6Ewel+efe0IZvNNgHgh3vNDxSPjwB4ubS09M7+/v429TL5YWFhgU1PT6sGp8/o+DIzM1lVVRUFWkSj0ZQAyAJwHcAzAC6dmP8AHgfwitlsLpMHUvIDyUkqnAVORWSphekYyVMmk+lvafe3AFyVNnri80CQmD0F4JrH4+mjL8jKyuLhRH4YGxvjCScbjJyuLPqcOoiUI4LhcFhMS0v7DcC3AN6SYvjSveYDQRqvngPwdjgcdpEH6CxpV9RWZxWRJdK0DAZDC4C70tm/JM0GZw4nKdKFL+bn5391cHCwZTabo6mopuiZ4vV6nQB+BvA1KSp1murxPVUaqa4ajcZfjr+eqVlarbYCwPcAPlAMrqpHM9kPTwB4TafT/aTT6f6iL1VT2dnZfwD4EcAXANIAPJbMK5wg9etl6Tl+G8B3CRRJ/440jiX93iCHFJnyVeks1dbrkvSntt1/WVMxfgY9N7YAAAAASUVORK5CYII=") 11 2,pointer;
+}
+@media (pointer:fine) {
+ html, body.bodybg, #app, #app :is(.content,.post-content,.comment-content,.left-menu,.post-text,.comment-text,.datebg,.crumbs,.bottombg,.navbar) {cursor:var(--mono-arrow)}
+ #app :is(a,button,select,label,summary,input[type=button],input[type=submit],input[type=checkbox],input[type=radio],.cur-p,.mobile_open_menu,.user-drop-menu,.imagefsme,.tag_bar>*,.likebutton,.bookmarkbutton,.repostbutton,.menu__btn,.pc-menu,.imagefsmodal__close,[onclick],#fnplayer-slider,#fnplayer-volume,[role=button],[role=slider]), #app :is(a,button,.user-drop-menu,.tag_bar>*,.menu__btn,[onclick]) * {cursor:var(--mono-hand) !important}
+ #app :is(textarea,input[type=text],input[type=search],input[type=email],input[type=url],input[type=password],input:not([type]),[contenteditable=true]) {cursor:text !important}
+}
+@media(min-width:801px){#app > nav.navbar .hamburger-menu {display:none !important}}
+#app .content .textarea-wrapper {display:flex}
+#app .content .textarea-wrapper > textarea {flex:1 1 0;width:100% !important}
+@media(max-width:767px){#app .content .textarea-wrapper {display:block}}
+#app > main.py-4 ~ .crumbs {margin-bottom:14px !important}
+
+/* Только записи: прямые углы у фото и аватара автора. */
+#app .post-content .post-avatar,
+#app .post-content .post-avatar :is(a,img:not(.flag)),
+#app .post-content .post-text :is(.imagewrapper,img:not(.flag,.smile,.smiley,.emoji,.emoticon,.gift,.icon)) {
+ border-radius:0 !important;
+}
+#app .post-content .post-text :is(.imagewrapper,img.imagefsme) {
+ padding:0 !important;
+ margin:0 !important;
+ border:0 !important;
+ vertical-align:middle;
+}
+#app .post-content .post-text .imagewrapper > img {
+ display:block;
+ padding:0 !important;
+ margin:0 !important;
+ border:0 !important;
+}
+/* Тонкая рамка и мягкая тень. Рамка только на фото, не на смайлах и иконках. */
+#app .post-content .post-text :is(img.imagefsme,.imagewrapper > img):not(.flag,.smile,.smiley,.emoji,.emoticon,.gift,.icon,.user *,.blog *,.link-container *) {
+ border:2px solid var(--mono-bg) !important;
+ box-shadow:var(--mono-photo-shadow);
+}
+@media (min-width:601px) {
+ /* У соседних фото оставляем рамку по внешнему контуру. */
+ #app .post-content .post-text img.imagefsme:has(+ :is(.imagewrapper,img.imagefsme)),
+ #app .post-content .post-text .imagewrapper:has(+ :is(.imagewrapper,img.imagefsme)) > img {
+  border-inline-end-width:0 !important;
+  --mono-photo-right:0px;
+ }
+ #app .post-content .post-text :is(.imagewrapper,img.imagefsme) + img.imagefsme,
+ #app .post-content .post-text :is(.imagewrapper,img.imagefsme) + .imagewrapper > img {
+  border-inline-start-width:0 !important;
+  --mono-photo-left:0px;
+ }
+ #app .post-content .post-text img.imagefsme:has(+ :is(.imagewrapper,img.imagefsme)),
+ #app .post-content .post-text .imagewrapper:has(+ :is(.imagewrapper,img.imagefsme)) > img,
+ #app .post-content .post-text :is(.imagewrapper,img.imagefsme) + img.imagefsme,
+ #app .post-content .post-text :is(.imagewrapper,img.imagefsme) + .imagewrapper > img {
+  clip-path:inset(-12px var(--mono-photo-right,-12px) -12px var(--mono-photo-left,-12px));
+ }
+}
+/* Пробелы между соседними фото. Подпись под ними — с обычным интервалом. */
+#app .post-content .post-text :is(p,div,span):has(> :is(.imagewrapper,img.imagefsme) + :is(.imagewrapper,img.imagefsme)):not(:has(> br)),
+#app .post-content .post-text:has(> :is(.imagewrapper,img.imagefsme) + :is(.imagewrapper,img.imagefsme)):not(:has(> br)),
+#app .post-content .post-text :is(p,div):has(> :is(.imagewrapper,img.imagefsme):first-child + :is(.imagewrapper,img.imagefsme)):has(> br)::first-line,
+#app .post-content .post-text:has(> :is(.imagewrapper,img.imagefsme):first-child + :is(.imagewrapper,img.imagefsme)):has(> br)::first-line {
+ word-spacing:-.258em;
+}
+#app .post-content .post-text :is(.imagewrapper,img.imagefsme) ~ :not(.imagewrapper,img.imagefsme) {
+ word-spacing:normal;
+}
+@media(max-width:600px) {
+ #app .post-content .post-text .imagewrapper {margin-inline:auto !important}
+}
