@@ -1,0 +1,119 @@
+/* MONO · Палитра для mono.css и mono-night.css.
+   Подключить ВТОРЫМ импортом. Под двумя импортами задать:
+   :root { --mono-color: #e6e0ec; }
+   Необязательно: --mono-text-color, --mono-link-color, --mono-button-color,
+   --mono-button-text, --mono-field-color, --mono-field-text, --mono-accent.
+   Цвета задаются в виде #RRGGBB. */
+@supports (color: color-mix(in srgb, white, black)) and (color: oklch(from white l c h)) {
+ :root {
+  color-scheme:light dark;
+  --mono-bg:var(--mono-color, #e6e0ec);
+  --mc-auto:oklch(from var(--mono-bg) clamp(0, calc((0.563 - l) * 1000), 1) 0 0);
+  --mono-ink:var(--mono-text-color, var(--mc-auto));
+  --mono-sub:color-mix(in srgb, var(--mono-ink) 96%, var(--mono-bg));
+  --mc-links:var(--mono-link-color, var(--mono-ink));
+  --mc-accent:var(--mono-accent, color-mix(in srgb, var(--mono-ink) 65%, var(--mono-bg)));
+  --mc-button:var(--mono-button-color, var(--mono-bg));
+  --mc-button-auto:oklch(from var(--mc-button) clamp(0, calc((0.563 - l) * 1000), 1) 0 0);
+  --mc-label:var(--mono-button-text, var(--mc-button-auto));
+  --mono-well-bg:var(--mono-field-color, color-mix(in srgb, var(--mono-bg) 96%, black));
+  --mc-field-auto:oklch(from var(--mono-well-bg) clamp(0, calc((0.563 - l) * 1000), 1) 0 0);
+  --mc-field-text:var(--mono-field-text, var(--mc-field-auto));
+  --mc-key-opposite:oklch(from var(--mc-button-auto) calc(1 - l) 0 0);
+  --mc-key-base:color-mix(in srgb,var(--mc-button) 78%,var(--mc-key-opposite));
+  --mc-key-light:color-mix(in srgb,var(--mc-key-base) 90%,white);
+  --mc-key-dark:color-mix(in srgb, var(--mc-key-base) 94%,black);
+  --mc-key-fill:linear-gradient(145deg,var(--mc-key-light),var(--mc-key-dark));
+  --mc-shade:color-mix(in srgb, var(--mono-bg) 48%, black);
+  --mc-glint:color-mix(in srgb, var(--mono-bg) 52%, white);
+  --mc-soft-shadow:color-mix(in srgb, var(--mc-shade) 44%, transparent);
+  --mc-soft-light:color-mix(in srgb, var(--mc-glint) 60%, transparent);
+  --mono-edge:color-mix(in srgb, var(--mc-accent) 52%, transparent);
+  --mono-halo:color-mix(in srgb, var(--mc-accent) 23%, transparent);
+  --mono-lift:-7px -7px 16px var(--mc-soft-light),8px 9px 18px var(--mc-soft-shadow),inset 1px 1px 1px var(--mc-soft-light);
+  --mono-key:-3px -3px 7px var(--mc-soft-light),3px 4px 8px var(--mc-soft-shadow),inset 1px 1px 1px var(--mc-soft-light);
+  --mono-well:inset 3px 3px 6px var(--mc-soft-shadow),inset -2px -2px 5px var(--mc-soft-light);
+  --mono-photo-shadow:-1px -1px 3px var(--mc-soft-light),2px 3px 7px var(--mc-soft-shadow);
+  --mono-bead:radial-gradient(circle at 29% 18%, color-mix(in srgb,var(--mc-key-base) 75%,white), var(--mc-key-light) 35%,var(--mc-key-base) 56%,var(--mc-key-dark) 87%,var(--mc-key-base));
+ }
+ @supports (color:contrast-color(white)) {
+  :root {
+   --mc-auto:contrast-color(var(--mono-bg));
+   --mc-button-auto:contrast-color(var(--mc-button));
+   --mc-field-auto:contrast-color(var(--mono-well-bg));
+  }
+ }
+ #app :is(a,.user,.liked,.bookmarked,.reposted,.liked .fas,.bookmarked .fas,.reposted .fas),
+ #app .content .post-text a, #app .content .comment-text a {color:var(--mc-links) !important}
+ #app a:hover, #app .content .post-text a:hover, #app .content .comment-text a:hover {color:var(--mono-ink) !important}
+ #app :is(a,button,input,textarea,select,[tabindex]):focus-visible {outline-color:var(--mc-accent) !important}
+ #app ::selection {background:var(--mono-ink);color:var(--mono-bg)}
+ #app :is(.left-menu,.content,.modal-content,#usermenu) {scrollbar-color:var(--mc-accent) transparent}
+ #app :is(.content,.left-menu,.modal-content) :is(.bg-light,.bg-white,.card,.card-body,.info_header,.list-group-item,.dropdown-menu) {
+  background:var(--mono-bg) !important;color:var(--mono-ink) !important;border-color:var(--mono-edge) !important;
+ }
+ #app :is(.content,.left-menu,.modal-content) :is(.dropdown-item,.list-group-item):hover,
+ #app .menu__box .menu__item:hover {background:var(--mono-well-bg) !important;color:var(--mc-field-text) !important}
+ #app :is(.content,.left-menu,.navbar,.modal-content,.bottombg) :is(.small-text,.text-muted,.text-secondary,.text-dark,.right-menu-text,.pagination-goto,.readertime) {color:var(--mono-sub) !important}
+ #app :is(.close,.imagefsmodal__close) {color:var(--mono-ink) !important}
+ #app .imagefsmodal__close, #app :is(.content,.modal-content) .avatars-fullscreen-link-wrapper {background:var(--mono-bg);color:var(--mono-ink)}
+ #app :is(.post-text,.comment-text) :is(pre,code) {color:var(--mono-ink)}
+ #app .post-text.post-text-fade::before {background:linear-gradient(transparent,var(--mono-bg))}
+ #app .post-text.post-text-fade::after {color:var(--mono-ink)}
+ #app .content .datebg::before {
+  border-color:var(--mono-sub);
+  background:linear-gradient(transparent 26%,var(--mono-sub) 26% 38%,transparent 38%);
+  box-shadow:0 -3px 0 -2px var(--mono-sub);
+ }
+ /* Поля ввода, включая редактор самого дизайна. */
+ html body.bodybg #app .content form:has(textarea) {background:var(--mono-bg) !important;color:var(--mono-ink) !important}
+ #app :is(input:not([type]),input[type=text],input[type=search],input[type=password],input[type=email],input[type=url],textarea,select,option,.form-control),
+ html body.bodybg #app .content form:has(textarea) :is(textarea,input[type=text],input:not([type]),input[type=url],select,.form-control),
+ #app :is(.content,.modal-content) :is(textarea,select,.form-control):focus {
+  background:var(--mono-well-bg) !important;color:var(--mc-field-text) !important;
+ }
+ #app input::placeholder,#app textarea::placeholder {color:color-mix(in srgb,var(--mc-field-text) 95%,var(--mono-well-bg));opacity:1}
+ #app :is(.content,.modal-content) .avatar-select-label-selected {border-color:var(--mc-accent)}
+ #app :is(input[type=checkbox],input[type=radio]) {accent-color:var(--mc-accent)}
+ /* Кнопки шапки, меню, редакторов и записей. */
+ #app :is(button:not(.close),.btn,input[type=button],input[type=submit],.pagination a,.post-opt .comments_count a,.post-opt .likebutton,.post-opt .bookmarkbutton,.post-opt .repostbutton,.left-menu .mobile_open_menu h3,.left-menu > div:not(.blog__about,.blog__gifts,.mobile_open_menu):has(> :is(h3,h4)) > :is(h3,h4)),
+ #app .left-menu > :is(.left-menu__user-notification,.blog__last-comments,.blog__new-comments):not(:has(> :is(h3,h4))) > :is(b,strong,.left-menu-text):first-child:not(:has(a,br,img)):has(+ *),
+ #app > nav.navbar .pc-menu::before,
+ #app > nav.navbar :is(.for-mobile,.menu__btn,.nav-link),
+ #app #usermenu > div > a,
+ #app :is(.user-drop-menu,.comment-user-drop-menu),
+ #app .content .tag_bar > span {
+  background:var(--mc-key-fill) !important;color:var(--mc-label) !important;
+ }
+ #app .left-menu > div:not(.blog__about,.blog__gifts,.mobile_open_menu):has(> :is(h3,h4)) > :is(h3,h4)::after {border-color:currentColor}
+ #app > nav.navbar .menu__btn > span,#app > nav.navbar .menu__btn > span::before,#app > nav.navbar .menu__btn > span::after {background:var(--mc-label) !important}
+ #app :is(button,.btn,input[type=button],input[type=submit],.pagination a,.post-opt .comments_count a,.post-opt .likebutton,.post-opt .bookmarkbutton,.post-opt .repostbutton):hover {
+  color:var(--mc-label) !important;box-shadow:var(--mono-key),0 0 0 1px var(--mono-edge),0 0 10px var(--mono-halo);
+ }
+ #app :is(button,.btn,input[type=button],input[type=submit],.pagination a,.post-opt .comments_count a,.post-opt .likebutton,.post-opt .bookmarkbutton,.post-opt .repostbutton):active,
+ #app :is(.liked,.bookmarked,.reposted),
+ #app .left-menu > div:not(.blog__about,.blog__gifts,.mobile_open_menu):has(> :is(h3,h4)):is(:hover,:focus-within) > :is(h3,h4),
+ #app .left-menu > :is(.left-menu__user-notification,.blog__last-comments,.blog__new-comments):not(:has(> :is(h3,h4))):is(:hover,:focus-within) > :is(b,strong,.left-menu-text):first-child:not(:has(a,br,img)):has(+ *),
+ #app > nav.navbar .pc-menu:is(:hover,:focus-within)::before,
+ #app > nav.navbar :is(.for-mobile,.menu__btn,.nav-link):is(:hover,:focus-visible),
+ #app #usermenu > div > a:is(:hover,:focus-visible,:active),
+ #app :is(.user-drop-menu,.comment-user-drop-menu):is(:hover,:active),
+ #app .content .tag_bar > span:hover {
+  background:var(--mono-bg) !important;color:var(--mono-ink) !important;
+  box-shadow:var(--mono-well),0 0 0 1px var(--mono-edge),0 0 9px var(--mono-halo);
+ }
+ #app > nav.navbar .pc-menu > table,#app #usermenu,#app :is(.modal-content,.menu__box,.dropdown-content) {box-shadow:var(--mono-lift) !important}
+ /* Плеер. */
+ #app #beon-fnplayer :is(#fnplayer-play,#fnplayer-stop) {background:var(--mono-bead) !important;box-shadow:var(--mono-key)}
+ #app #beon-fnplayer :is(#fnplayer-play,#fnplayer-stop):hover {box-shadow:var(--mono-key),0 0 0 1px var(--mono-edge),0 0 10px var(--mono-halo)}
+ #app #beon-fnplayer :is(#fnplayer-play.paused,#fnplayer-play:active,#fnplayer-stop:active) {background:var(--mono-bg) !important;box-shadow:var(--mono-well),0 0 0 1px var(--mono-edge),0 0 9px var(--mono-halo)}
+ #app #fnplayer-play::before {border-left-color:var(--mc-label)}
+ #app #fnplayer-play.paused::before {border-color:var(--mono-ink)}
+ #app #fnplayer-stop::before {background:var(--mc-label)}
+ #app #fnplayer-stop:active::before {background:var(--mono-ink)}
+ #app #fnplayer-volume::before {background:var(--mono-sub)}
+ #app #fnplayer-volume::after {border-right-color:var(--mono-sub)}
+ #app #beon-fnplayer :is(#fnplayer-slider-inner,#fnplayer-volume-inner) {background:linear-gradient(var(--mc-accent),color-mix(in srgb,var(--mc-accent) 75%,var(--mono-bg)))}
+ #app #beon-fnplayer :is(#fnplayer-slider-inner,#fnplayer-volume-inner)::after {box-shadow:var(--mono-key)}
+ #app #beon-fnplayer :is(#fnplayer-slider,#fnplayer-volume):hover {box-shadow:var(--mono-well),0 0 0 1px var(--mono-edge),0 0 9px var(--mono-halo)}
+}
